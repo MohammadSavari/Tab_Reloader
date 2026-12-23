@@ -41,7 +41,7 @@ api.storage = {
     return new Promise(resolve => chrome.storage.local.set(prefs, resolve));
   },
   remove(...keys) {
-    chrome.storage.local.remove(keys);
+    return chrome.storage.local.remove(keys);
   },
   changed(c) {
     chrome.storage.onChanged.addListener(c);

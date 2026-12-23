@@ -30,6 +30,7 @@ const messaging = (request, sender, response = () => {}) => {
         api.button.icon('disabled', Number(id));
       }
       await api.storage.remove(...request.ids.map(id => 'job-' + id));
+      api.power.sync();
       await api.alarms.count().then(c => api.button.badge(c));
 
       if (request['skip-echo'] !== true) {
@@ -134,6 +135,7 @@ const messaging = (request, sender, response = () => {}) => {
           }
         }
         await api.storage.set(storage);
+        api.power.sync();
         // the text might already be on the page
         for (const tab of request.tabs) {
           api.tabs.watch(tab.id, g).catch(e => console.error(e));
@@ -276,7 +278,8 @@ const messaging = (request, sender, response = () => {}) => {
         messaging({
           method: 'play-sound',
           src: chrome.runtime.getURL('/data/sounds/' + profile['sound-value'] + '.mp3'),
-          repeat: profile['sound-repeat'] !== false
+          repeat: profile['sound-repeat'] !== false,
+          awake: profile['keep-awake']
         }, sender);
       });
     });
@@ -285,7 +288,7 @@ const messaging = (request, sender, response = () => {}) => {
     alerts.stop();
   }
   else if (request.method === 'play-sound' && request.repeat) {
-    alerts.add(sender.tab, request.src, request.volume);
+    alerts.add(sender.tab, request.src, request.volume, request.awake);
   }
   else if (request.method === 'play-sound') { // user command
     try {

@@ -40,6 +40,7 @@ const restore = () => chrome.storage.local.get(config, prefs => {
   document.getElementById('pp-visual-countdown').checked = prefs['default-profile']['visual-countdown'];
   document.getElementById('pp-badge-countdown').checked = prefs['default-profile']['badge-countdown'];
   document.getElementById('pp-stop-on-address-change').checked = prefs['default-profile']['stop-on-address-change'];
+  document.getElementById('pp-keep-awake').checked = prefs['default-profile']['keep-awake'];
   document.getElementById('context-menu').checked = prefs['context-menu'];
   document.querySelector('.save-bar').classList.toggle('hide', prefs['save-reminder'] === false);
   document.getElementById('reload.all').checked = prefs['disabled-menu-items'].includes('reload.all');
@@ -92,7 +93,8 @@ document.getElementById('save').addEventListener('click', () => {
     'scroll-to-end': document.getElementById('pp-scroll-to-end').checked,
     'visual-countdown': document.getElementById('pp-visual-countdown').checked,
     'badge-countdown': document.getElementById('pp-badge-countdown').checked,
-    'stop-on-address-change': document.getElementById('pp-stop-on-address-change').checked
+    'stop-on-address-change': document.getElementById('pp-stop-on-address-change').checked,
+    'keep-awake': document.getElementById('pp-keep-awake').checked
   });
 
   if (badge === false) {
@@ -258,6 +260,13 @@ document.getElementById('desc-2').addEventListener('click', () => {
   document.querySelector('[for="desc-2"]').classList.toggle('hide');
 });
 // permission
+document.getElementById('pp-keep-awake').addEventListener('change', async e => {
+  if (e.target.checked) {
+    e.target.checked = await api.permissions.request({
+      permissions: ['power']
+    });
+  }
+});
 document.getElementById('permission').addEventListener('click', () => chrome.permissions.request({
   origins: ['<all_urls>']
 }, granted => {

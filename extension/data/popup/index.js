@@ -51,6 +51,7 @@ const generate = (forced = false) => {
     'visual-countdown': document.getElementById('visual-countdown').checked,
     'badge-countdown': document.getElementById('badge-countdown').checked,
     'stop-on-address-change': document.getElementById('stop-on-address-change').checked,
+    'keep-awake': document.getElementById('keep-awake').checked,
     'switch': document.getElementById('switch').checked,
     'sound': document.getElementById('sound').checked,
     'sound-value': document.getElementById('sound-value').value,

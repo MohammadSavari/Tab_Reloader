@@ -17,13 +17,15 @@ alerts.list = () => chrome.storage.session.get({
 
 alerts.close = () => chrome.offscreen.closeDocument().catch(() => {});
 
-alerts.add = (tab, src, volume = 1) => alerts.run(async () => {
+alerts.add = (tab, src, volume = 1, awake = false) => alerts.run(async () => {
   const list = (await alerts.list()).filter(o => o.tabId !== tab.id);
   list.push({
     tabId: tab.id,
-    title: tab.title || tab.url
+    title: tab.title || tab.url,
+    awake
   });
   await chrome.storage.session.set({alerts: list});
+  api.power.sync();
   api.button.badge('!', tab.id);
 
   const documents = await chrome.runtime.getContexts({
@@ -50,6 +52,7 @@ alerts.stop = tabId => alerts.run(async () => {
     return;
   }
   await chrome.storage.session.set({alerts: remaining});
+  api.power.sync();
   for (const o of list) {
     if (remaining.includes(o) === false && await api.tabs.get(o.tabId)) {
       api.button.badge('', o.tabId);

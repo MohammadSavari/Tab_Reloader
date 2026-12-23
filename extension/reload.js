@@ -1,4 +1,4 @@
-/* global api, messaging */
+/* global api, messaging, alerts */
 
 const custom = (tab, json) => {
   for (const o of json) {
@@ -130,6 +130,34 @@ api.tabs.countdown = async (tabId, period, mode) => {
     });
   }
 };
+
+// prevent the system from sleeping while a job, or its alert, needs it
+api.power = {
+  queue: Promise.resolve(),
+  sync() {
+    api.power.queue = api.power.queue.then(async () => {
+      // optional permission
+      if (!chrome.power) {
+        return;
+      }
+      const prefs = await api.storage.get(null);
+      const names = await api.alarms.keys();
+      const awake = names.some(name => prefs['job-' + name]?.['keep-awake']) ||
+        (await alerts.list()).some(o => o.awake);
+
+      if (awake) {
+        // "system" does not prevent sleep on Windows devices with Modern Standby
+        chrome.power.requestKeepAwake('display');
+      }
+      else {
+        chrome.power.releaseKeepAwake();
+      }
+    }).catch(e => console.error('[power]', e));
+    return api.power.queue;
+  }
+};
+// the request is lost when the browser or the extension restarts
+api.power.sync();
 
 // watch a tab for a text that appears or disappears
 api.tabs.watch = async (tabId, profile) => {
@@ -624,6 +652,7 @@ const restore = async () => {
   }
 
   // done
+  api.power.sync();
   api.alarms.count().then(c => api.button.badge(c));
 };
 // restore with delay

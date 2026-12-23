@@ -11,6 +11,14 @@ startup.push(() => chrome.webNavigation.getAllFrames({
 
 // request permission
 document.addEventListener('change', async e => {
+  if (e.target.checked && e.target.dataset.permission === 'power') {
+    const granted = await api.permissions.request({
+      permissions: ['power']
+    });
+    if (granted !== true) {
+      e.target.checked = false;
+    }
+  }
   if (e.target.checked && e.target.dataset.permission === 'true') {
     const url = tab.url;
     // the text might be inside an embedded frame

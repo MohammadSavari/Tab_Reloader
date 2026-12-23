@@ -16,6 +16,7 @@ defaults.profile = {
   'visual-countdown': false,
   'badge-countdown': false,
   'stop-on-address-change': false,
+  'keep-awake': false,
   'switch': false,
   'sound': false,
   'sound-value': 1,

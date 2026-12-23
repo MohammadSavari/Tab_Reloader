@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+### Added
+
+- Option to keep the computer and its screen awake while a job is running or its alarm is ringing. It uses the optional `power` permission.
+
+### Install
+
+1. Download `tab-reloader-v0.2.0.zip` below and extract it to a folder you will keep.
+2. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder. To update and keep your settings, replace the files in your existing folder and press reload on the extension's card instead.
+
 ## 0.1.0
 
 First release, for Chrome and Edge. Based on [Tab Reloader (page auto refresh)](https://github.com/james-fray/tab-reloader) 0.7.0 by James Fray; not affiliated with or endorsed by the original author.

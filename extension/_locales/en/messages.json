@@ -432,5 +432,11 @@
   },
   "bg_stop_sound": {
     "message": "Stop sound"
+  },
+  "popup_keep_awake": {
+    "message": "Keep the computer awake"
+  },
+  "popup_keep_awake_desc": {
+    "message": "Prevents sleep while this job is running or its alarm is ringing. The screen stays on too."
   }
 }

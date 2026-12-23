@@ -8,6 +8,7 @@ A Chrome and Edge extension (Manifest V3) that reloads tabs automatically, with 
 - Skip a reload when the tab is active, the window is focused, the browser is offline, or the URL or title contains blocked words
 - Limit reloads to certain times of day
 - Restore jobs after a browser restart
+- Keep the computer awake while a job is running
 - Start jobs automatically for matching hostnames or URLs
 - Stop reloading and sound an alarm when a text appears on, or disappears from, the page
 - Play a sound or switch to the tab when the page content changes, repeating the sound until you stop it
@@ -45,6 +46,10 @@ Chrome asks for access to the page and the sites embedded in it when you turn th
 
 An error or sign-in page that loads in place of the real one also counts as the text disappearing.
 
+### Keep the computer awake
+
+Turn on **Keep the computer awake** in the settings section to prevent sleep while the job is running or its alarm is ringing. The screen stays on too, because many Windows computers go to sleep when it turns off. Closing a laptop's lid or choosing Sleep yourself still puts the computer to sleep.
+
 ### Shortcuts and limits
 
 The shortest period is 5 seconds. Hold Shift while you click start to go down to 1 second.
@@ -61,6 +66,7 @@ In the popup, press `S` to start, `Esc` to stop, and `Ctrl`/`Cmd` + a number to 
 | `scripting` | Countdown, scrolling, change detection and custom code |
 | `offscreen` | Playing alert sounds |
 | `declarativeNetRequestWithHostAccess` | Removing a tab's Content Security Policy, only when you ask for it |
+| `power` (optional) | Keeping the computer awake, requested only when you turn that on |
 | Site access (optional) | Requested only when you turn on a feature that needs it |
 
 ## Credits and license

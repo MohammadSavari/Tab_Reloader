@@ -3,7 +3,7 @@
   "name": "Tab Reloader",
   "description": "__MSG_description__",
   "default_locale": "en",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "permissions": [
     "storage",
     "tabs",
@@ -14,6 +14,9 @@
     "scripting",
     "offscreen",
     "declarativeNetRequestWithHostAccess"
+  ],
+  "optional_permissions": [
+    "power"
   ],
   "optional_host_permissions": [
     "<all_urls>"
