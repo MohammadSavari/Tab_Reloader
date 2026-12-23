@@ -1,9 +1,20 @@
-/* global tab, api */
+/* global tab, api, startup */
+
+// hosts of the embedded frames; collected early since a permission request needs a fresh user action
+let frames = [];
+startup.push(() => chrome.webNavigation.getAllFrames({
+  tabId: tab.id
+}).then(list => {
+  const hosts = (list || []).filter(f => /^https?:/.test(f.url)).map(f => new URL(f.url).hostname);
+  frames = [...new Set(hosts)].map(host => '*://' + host + '/');
+}).catch(e => console.warn('Cannot list the frames', e)));
 
 // request permission
 document.addEventListener('change', async e => {
   if (e.target.checked && e.target.dataset.permission === 'true') {
     const url = tab.url;
+    // the text might be inside an embedded frame
+    const extra = e.target.id === 'text-watch' ? frames : [];
 
     try {
       if (tab.url.startsWith('http')) {
@@ -14,7 +25,7 @@ document.addEventListener('change', async e => {
         catch (e) {}
 
         const granted = await api.permissions.request({
-          origins: [origin]
+          origins: [origin, ...extra]
         });
         if (granted !== true) {
           throw Error('NOT_GRANTED');
@@ -22,7 +33,7 @@ document.addEventListener('change', async e => {
       }
       else {
         const granted = await api.permissions.request({
-          origins: [url]
+          origins: [url, ...extra]
         });
         if (granted !== true) {
           throw Error('NOT_GRANTED');

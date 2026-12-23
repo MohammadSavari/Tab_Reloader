@@ -7,6 +7,10 @@
 </head>
 <body>
   <header data-i18n="popup_enable_keys@title">
+    <div id="alert" hidden>
+      <span id="alert-tabs"></span>
+      <button id="stop-sound" class="button" data-i18n="popup_stop_sound"></button>
+    </div>
     <div>
       <div id="period-container">
         <label for="enable" data-i18n="popup_enable"></label>
@@ -52,7 +56,7 @@
       <input type="checkbox" id="skip-auto-add">
       <label for="skip-auto-add"><a data-href="faq34" target="_blank"  data-i18n="popup_skip_auto_add"></a></label>
       <input type="checkbox" id="badge-countdown" data-permission="true">
-      <label for="visual-countdown" class="chrome"><span data-i18n="popup_bcd"></span><span class="permission" data-i18n="popup_permission@title"> &#9432;</span></label>
+      <label for="badge-countdown"><span data-i18n="popup_bcd"></span><span class="permission" data-i18n="popup_permission@title"> &#9432;</span></label>
       <input type="checkbox" id="scroll-to-end" data-permission="true">
       <label for="scroll-to-end"><span data-i18n="popup_ste"></span><span class="permission" data-i18n="popup_permission@title"> &#9432;</span></label>
       <input type="checkbox" id="visual-countdown" data-permission="true" class="chrome">
@@ -79,6 +83,18 @@
         </select>
         <span class="button" id="test-sound" data-i18n="popup_test_sound"></span>
       </div>
+      <input type="checkbox" id="text-watch" data-permission="true">
+      <label for="text-watch"><span data-i18n="popup_text_watch"></span><span class="permission" data-i18n="popup_permission@title"> &#9432;</span></label>
+      <div id="text-watch-container">
+        <select id="text-watch-mode" class="button">
+          <option value="appear" data-i18n="popup_text_watch_appear"></option>
+          <option value="disappear" data-i18n="popup_text_watch_disappear"></option>
+        </select>
+        <input type="text" id="text-watch-value" data-i18n="popup_text_watch_example@placeholder">
+      </div>
+      <input type="checkbox" id="sound-repeat" checked>
+      <label for="sound-repeat" data-i18n="popup_sound_repeat"></label>
+      <span></span>
       <span></span>
       <label for="blocked-words" data-i18n="popup_bw"></label>
       <input type="text" id="blocked-words" placeholder="e.g. /mail/">
@@ -121,6 +137,7 @@
   <script type="text/javascript" src="startup.js"></script>
   <script type="text/javascript" src="index.js"></script>
   <script type="text/javascript" src="actives.js"></script>
+  <script type="text/javascript" src="alerts.js"></script>
   <script type="text/javascript" src="permission.js"></script>
   <script type="text/javascript" src="keyboard.js"></script>
   <script type="text/javascript" src="health.js"></script>

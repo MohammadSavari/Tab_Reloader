@@ -1,4 +1,4 @@
-/* global api, messaging */
+/* global api, messaging, alerts */
 
 const buildMenus = async () => {
   const prefs = await api.storage.get({
@@ -116,6 +116,11 @@ const buildMenus = async () => {
     contexts: ['action', 'tab'],
     parentId: 'stop',
     enabled: prefs['disabled-menu-items'].includes('stop.all') === false
+  });
+  api.context.add({
+    title: chrome.i18n.getMessage('bg_stop_sound'),
+    id: 'stop.sound',
+    contexts: ['action', 'tab']
   });
   api.context.add({
     title: chrome.i18n.getMessage('bg_csp'),
@@ -237,6 +242,9 @@ api.post.fired(request => {
           ids
         });
       });
+    }
+    else if (info.menuItemId === 'stop.sound') {
+      alerts.stop();
     }
     else if (info.menuItemId === 'restart') {
       chrome.runtime.reload();

@@ -43,7 +43,8 @@
           chrome.runtime.sendMessage({
             method: 'play-sound',
             src,
-            volume
+            volume,
+            repeat: window.repeat === true
           });
         }
       }

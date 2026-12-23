@@ -1,7 +1,7 @@
-/* global api, defaults */
+/* global api, defaults, alerts */
 
 if (typeof importScripts !== 'undefined') {
-  self.importScripts('api.js', 'defaults.js', 'reload.js', 'context.js');
+  self.importScripts('api.js', 'defaults.js', 'alerts.js', 'reload.js', 'context.js');
 }
 
 // Firefox
@@ -134,6 +134,10 @@ const messaging = (request, sender, response = () => {}) => {
           }
         }
         await api.storage.set(storage);
+        // the text might already be on the page
+        for (const tab of request.tabs) {
+          api.tabs.watch(tab.id, g).catch(e => console.error(e));
+        }
         api.alarms.count().then(c => api.button.badge(c));
 
         api.post.bg({
@@ -247,6 +251,42 @@ const messaging = (request, sender, response = () => {}) => {
   else if (request.method === 'activate-tab') { // user command
     api.tabs.activate(sender.tab.id);
   }
+  else if (request.method === 'find-text') {
+    api.tabs.find(sender.tab.id, request.text).then(response, e => {
+      console.warn('Cannot search the frames', e);
+      response(null);
+    });
+    return true;
+  }
+  else if (request.method === 'text-matched') {
+    const {tab} = sender;
+
+    api.storage.get('job-' + tab.id).then(profile => {
+      if (!profile || !profile['text-watch']) {
+        return;
+      }
+      messaging({
+        reason: 'text-matched',
+        method: 'remove-jobs',
+        ids: [tab.id]
+      }, {}, () => {
+        if (profile.switch) {
+          api.tabs.activate(tab.id);
+        }
+        messaging({
+          method: 'play-sound',
+          src: chrome.runtime.getURL('/data/sounds/' + profile['sound-value'] + '.mp3'),
+          repeat: profile['sound-repeat'] !== false
+        }, sender);
+      });
+    });
+  }
+  else if (request.method === 'stop-sound') {
+    alerts.stop();
+  }
+  else if (request.method === 'play-sound' && request.repeat) {
+    alerts.add(sender.tab, request.src, request.volume);
+  }
   else if (request.method === 'play-sound') { // user command
     try {
       const audio = new Audio(request.src);
@@ -271,7 +311,7 @@ const messaging = (request, sender, response = () => {}) => {
     }
   }
   else if (request.method === 'close-document') {
-    chrome.offscreen.closeDocument();
+    alerts.ended();
   }
   else if (request.method === 'delay-for') {
     const id = sender.tab.id;
@@ -294,7 +334,11 @@ const messaging = (request, sender, response = () => {}) => {
     return true;
   }
   else if (request.method === 'set-badge') {
-    api.button.badge(request.content, sender.tab.id);
+    // do not hide the alert badge
+    alerts.list().then(list => {
+      const alerting = list.some(o => o.tabId === sender.tab.id);
+      api.button.badge(alerting ? '!' : request.content, sender.tab.id);
+    });
   }
   else if (request.method === 'echo') {
     response(true);

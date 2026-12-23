@@ -9,7 +9,8 @@ A Chrome and Edge extension (Manifest V3) that reloads tabs automatically, with 
 - Limit reloads to certain times of day
 - Restore jobs after a browser restart
 - Start jobs automatically for matching hostnames or URLs
-- Play a sound or switch to the tab when the page content changes
+- Stop reloading and sound an alarm when a text appears on, or disappears from, the page
+- Play a sound or switch to the tab when the page content changes, repeating the sound until you stop it
 - Show a countdown on the page or on the toolbar badge
 - Scroll to the end, or run your own JavaScript, after each reload
 - Reload all tabs, the current window, or the tabs to the left or right from the context menu or a keyboard shortcut
@@ -31,6 +32,20 @@ There is no build step.
 2. Enter a period as `hh:mm:ss`, or pick a preset.
 3. Open the settings section to change when and how the tab reloads.
 4. Click the start button. The toolbar badge shows how many jobs are running.
+
+### Wait for a text
+
+1. In the settings section, turn on **Stop and play the sound when this text**.
+2. Choose **appears** or **disappears** and type the text. Upper and lower case are treated the same. All visible text is checked, including embedded frames, web components and form fields.
+3. Start the job. It stops, and the sound plays, as soon as the condition is met. If it is already met, that happens right away.
+
+The sound repeats until you click **Stop sound** in the popup or the right-click menu, use the shortcut you assigned, or close the tab. Turn off **Repeat the sound until I stop it** to play it once.
+
+Chrome asks for access to the page and the sites embedded in it when you turn this on. Embedded sites added later are only checked if you allow access to all sites with the host permission button on the options page. Text drawn in images, videos, canvases or by CSS can't be read.
+
+An error or sign-in page that loads in place of the real one also counts as the text disappearing.
+
+### Shortcuts and limits
 
 The shortest period is 5 seconds. Hold Shift while you click start to go down to 1 second.
 

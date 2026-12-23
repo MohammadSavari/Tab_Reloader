@@ -411,5 +411,26 @@
   },
   "commands_stop": {
     "message": "Stop all Reloading Jobs"
+  },
+  "popup_text_watch": {
+    "message": "Stop and play the sound when this text"
+  },
+  "popup_text_watch_appear": {
+    "message": "appears"
+  },
+  "popup_text_watch_disappear": {
+    "message": "disappears"
+  },
+  "popup_text_watch_example": {
+    "message": "e.g. In stock"
+  },
+  "popup_sound_repeat": {
+    "message": "Repeat the sound until I stop it"
+  },
+  "popup_stop_sound": {
+    "message": "Stop sound"
+  },
+  "bg_stop_sound": {
+    "message": "Stop sound"
   }
 }

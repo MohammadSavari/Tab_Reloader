@@ -131,6 +131,56 @@ api.tabs.countdown = async (tabId, period, mode) => {
   }
 };
 
+// watch a tab for a text that appears or disappears
+api.tabs.watch = async (tabId, profile) => {
+  const text = (profile['text-watch-value'] || '').trim();
+  if (!profile['text-watch'] || !text) {
+    return;
+  }
+  const period = api.convert.secods(api.convert.str2obj(profile.period));
+
+  await api.inject(tabId, {
+    func: watch => {
+      self.watch = watch;
+    },
+    args: [{
+      text,
+      mode: profile['text-watch-mode'],
+      // must be shorter than the reloading period
+      grace: Math.min(3000, period * 1000 / 2)
+    }]
+  });
+  await api.inject(tabId, {
+    files: ['/data/scripts/tf.js', '/data/scripts/tw.js']
+  });
+};
+
+// search all frames of a tab. Frames without host permission are skipped
+api.tabs.find = async (tabId, text) => {
+  const o = {
+    target: {
+      tabId,
+      allFrames: true
+    },
+    // do not wait for slow frames
+    injectImmediately: true
+  };
+  await api.inject(tabId, {
+    ...o,
+    files: ['/data/scripts/tf.js']
+  });
+  const results = (await api.inject(tabId, {
+    ...o,
+    func: text => self.findText?.(text),
+    args: [text]
+  })).map(o => o.result).filter(r => r);
+
+  return {
+    found: results.some(r => r.found),
+    ready: results.every(r => r.ready)
+  };
+};
+
 api.alarms.fired(async o => {
   const tabId = Number(o.name);
   if (isNaN(tabId)) {
@@ -367,6 +417,7 @@ api.tabs.loaded(d => {
       if (profile['badge-countdown']) {
         api.tabs.countdown(tabId, profile.period, 'badge').catch(error);
       }
+      api.tabs.watch(tabId, profile).catch(error);
       if (profile.switch) {
         api.inject(tabId, {
           func: () => self.switch = true
@@ -374,8 +425,14 @@ api.tabs.loaded(d => {
       }
       if (profile.sound) {
         api.inject(tabId, {
-          func: src => self.src = src,
-          args: [chrome.runtime.getURL('/data/sounds/' + profile['sound-value'] + '.mp3')]
+          func: (src, repeat) => {
+            self.src = src;
+            self.repeat = repeat;
+          },
+          args: [
+            chrome.runtime.getURL('/data/sounds/' + profile['sound-value'] + '.mp3'),
+            profile['sound-repeat'] !== false
+          ]
         }).catch(error);
       }
       if (profile.switch || profile.sound) {

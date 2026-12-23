@@ -66,6 +66,9 @@
     },
     "stop_all": {
       "description": "Stop all Reloading Jobs"
+    },
+    "stop_sound": {
+      "description": "Stop the repeating sound"
     }
   },
   "web_accessible_resources": [

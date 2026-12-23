@@ -36,12 +36,13 @@ body {
   width: 650px;
   user-select: none;
   margin: 0;
-  display: grid;
-  grid-template-rows: min-content min-content 1fr;
+  display: flex;
+  flex-direction: column;
   max-height: 600px;
 }
 
 header {
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: 1fr min-content;
   padding: 0;
@@ -77,6 +78,7 @@ header > div:last-child {
 }
 
 footer {
+  flex-shrink: 0;
   z-index: 1;
 }
 
@@ -157,6 +159,9 @@ a:visited {
 }
 
 #options {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
   background-color: var(--bg-inactive);
   padding: 10px;
 }
@@ -283,6 +288,7 @@ body:not([data-enabled=true]) #timer {
   flex: 1;
 }
 #actives {
+  max-height: 120px;
   scrollbar-width: thin;
   overflow: auto;
   gap: 5px;
@@ -337,6 +343,46 @@ body:not([data-enabled=true]) #timer {
 
 #save-as-json {
   justify-self: end;
+}
+
+#text-watch-container {
+  display: flex;
+  gap: 5px;
+}
+#text-watch-value {
+  flex: 1;
+  min-width: 0;
+}
+
+/* stay above the timer overlay */
+#alert {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  background-color: #b3261e;
+}
+#alert[hidden] {
+  display: none;
+}
+#alert-tabs {
+  flex: 1;
+  min-width: 0;
+}
+#alert-tabs span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: underline;
+}
+#stop-sound {
+  color: #000;
+  background-color: #fff;
 }
 
 #sound-container {
