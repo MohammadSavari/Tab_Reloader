@@ -1,0 +1,47 @@
+# Packaged extension and signing keys
+*.zip
+*.crx
+*.xpi
+*.pem
+dist/
+build/
+
+# Secrets and local configuration
+.env
+.env.*
+*.local
+*.local.*
+
+# Editor and AI tool settings
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-*
+.claude/
+.cursor/
+
+# Dependencies, test output and logs
+node_modules/
+coverage/
+test-results/
+playwright-report/
+*.log
+
+# Private notes and scratch files
+notes/
+scratch/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# Exported extension settings (can contain visited URLs)
+tab-reloader-preferences*.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+Agents.md
